@@ -1,0 +1,4 @@
+image,actual_label,predicted_label,confidence
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\colon\adenocarcinoma\shard2_3125_colonca3647.jpeg,adenocarcinoma,benign,57.65
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\colon\adenocarcinoma\shard2_3272_colonca3885.jpeg,adenocarcinoma,benign,53.57
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\colon\adenocarcinoma\shard3_1039_colonca3823.jpeg,adenocarcinoma,benign,59.59

@@ -1,0 +1,17 @@
+﻿# Training configuration
+
+BATCH_SIZE = 8
+
+IMAGE_SIZE = 224
+
+EPOCHS = 15
+
+LEARNING_RATE = 0.001
+
+EARLY_STOPPING_PATIENCE = 4
+
+NUM_CLASSES = 2
+
+RANDOM_SEED = 42
+
+MODEL_NAMES = ("colon", "endoscopy")

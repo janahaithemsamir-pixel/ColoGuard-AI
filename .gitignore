@@ -1,6 +1,23 @@
-﻿.venv/
+﻿# Python virtual environment
+.venv/
+
+# Python cache files
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+# Dataset files
 data/raw/
 data/processed/
+
+# Temporary and backup files
+*.bak
+*.tmp
+*.log
+
+# Local Streamlit secrets
+.streamlit/secrets.toml
+
+# Operating system files
+.DS_Store
+Thumbs.db

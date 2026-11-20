@@ -1,0 +1,41 @@
+{
+    "dataset": "endoscopy",
+    "test_accuracy": 0.9733333333333334,
+    "confusion_matrix": [
+        [
+            145,
+            5
+        ],
+        [
+            7,
+            293
+        ]
+    ],
+    "classification_report": {
+        "normal": {
+            "precision": 0.9539473684210527,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9602649006622517,
+            "support": 150.0
+        },
+        "polyp": {
+            "precision": 0.9832214765100671,
+            "recall": 0.9766666666666667,
+            "f1-score": 0.979933110367893,
+            "support": 300.0
+        },
+        "accuracy": 0.9733333333333334,
+        "macro avg": {
+            "precision": 0.9685844224655599,
+            "recall": 0.9716666666666667,
+            "f1-score": 0.9700990055150723,
+            "support": 450.0
+        },
+        "weighted avg": {
+            "precision": 0.9734634404803956,
+            "recall": 0.9733333333333334,
+            "f1-score": 0.9733770404660125,
+            "support": 450.0
+        }
+    }
+}

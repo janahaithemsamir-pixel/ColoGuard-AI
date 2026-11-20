@@ -1,0 +1,13 @@
+image,actual_label,predicted_label,confidence
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\normal-cecum\normal-cecum\0d4d1e3d-c588-4cc0-9e3b-e30c0164f630.jpg,normal,polyp,50.94
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\normal-cecum\normal-cecum\1e8bb757-ed22-47f9-b372-4bce8b1d48c1.jpg,normal,polyp,59.72
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\normal-cecum\normal-cecum\2128fba1-5f62-42c2-87f4-eb8d740b1290.jpg,normal,polyp,54.74
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\normal-cecum\normal-cecum\6c0ec7b6-6591-4b42-8b84-9232c65a3efd.jpg,normal,polyp,94.31
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\normal-cecum\normal-cecum\b1d94633-b92f-4d00-a230-0eac319dd2aa.jpg,normal,polyp,52.32
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\polyps\polyps\00ffa659-7474-47fb-aeb1-3ef1ac88f6b3.jpg,polyp,normal,92.11
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\polyps\polyps\0a8570b0-405c-4880-8800-a1e2a310a03c.jpg,polyp,normal,69.83
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\polyps\polyps\2a2edeab-7a81-44ce-a57f-342b8acbac4c.jpg,polyp,normal,66.37
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\polyps\polyps\3bc8a606-14b6-4c25-b4b8-af207938c5d5.jpg,polyp,normal,94.05
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\polyps\polyps\8ecd07de-99b6-499d-86bd-e05010c74e09.jpg,polyp,normal,66.57
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\polyps\polyps\cb14c6c8-5930-4f20-8d12-a0329a124141.jpg,polyp,normal,92.29
+C:\Users\ALAMEIA\Documents\ColoGuard-AI\data\processed\endoscopy\kvasir_v2_selected\polyps\polyps\d4beba1b-ef94-48d6-adfb-64313cdbbc61.jpg,polyp,normal,76.01
