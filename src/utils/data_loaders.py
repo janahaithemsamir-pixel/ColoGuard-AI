@@ -1,4 +1,5 @@
-﻿from torch.utils.data import DataLoader
+﻿
+from torch.utils.data import DataLoader
 
 from src.utils.dataset import (
     MedicalImageDataset,
@@ -12,7 +13,7 @@ from src.utils.transforms import get_transforms
 BATCH_SIZE = 8
 
 
-def create_data_loaders(dataset_name):
+def create_data_loaders(dataset_name, manifest_override=None):
 
     if dataset_name == "colon":
 
@@ -28,6 +29,10 @@ def create_data_loaders(dataset_name):
         raise ValueError(
             f"Unknown dataset: {dataset_name}"
         )
+
+    # Use a custom manifest when one is provided
+    if manifest_override is not None:
+        manifest = manifest_override
 
     loaders = {}
 

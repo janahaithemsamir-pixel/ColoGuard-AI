@@ -21,3 +21,13 @@ data/processed/
 # Operating system files
 .DS_Store
 Thumbs.db
+# Pytest cache
+.pytest_cache/
+
+# Local backup source files
+*_backup.py
+*_backup.*
+*_before_*.py
+
+# Obsolete ColonCare checkpoint (kept locally)
+models/colon/best_model.pth

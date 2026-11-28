@@ -1,0 +1,95 @@
+{
+    "dataset": "endoscopy",
+    "model": "HOG + Linear SVM",
+    "class_names": [
+        "normal",
+        "polyp"
+    ],
+    "image_size": [
+        128,
+        128
+    ],
+    "hog_settings": {
+        "orientations": 9,
+        "pixels_per_cell": [
+            16,
+            16
+        ],
+        "cells_per_block": [
+            2,
+            2
+        ],
+        "block_norm": "L2-Hys"
+    },
+    "selected_C": 0.01,
+    "validation_tuning": [
+        {
+            "C": 0.01,
+            "validation_accuracy": 0.7777777777777778,
+            "validation_macro_f1": 0.7613694213473613
+        },
+        {
+            "C": 0.1,
+            "validation_accuracy": 0.7666666666666667,
+            "validation_macro_f1": 0.7443334000681777
+        },
+        {
+            "C": 1.0,
+            "validation_accuracy": 0.7666666666666667,
+            "validation_macro_f1": 0.7435897435897436
+        },
+        {
+            "C": 10.0,
+            "validation_accuracy": 0.7644444444444445,
+            "validation_macro_f1": 0.7407665050759766
+        }
+    ],
+    "train_images": 2097,
+    "validation_images": 450,
+    "final_training_images": 2547,
+    "test_images": 450,
+    "test_metrics": {
+        "accuracy": 0.8711111111111111,
+        "macro_precision": 0.8527614010750824,
+        "macro_recall": 0.8616666666666667,
+        "macro_f1": 0.8568576693576693,
+        "confusion_matrix": [
+            [
+                125,
+                25
+            ],
+            [
+                33,
+                267
+            ]
+        ],
+        "classification_report": {
+            "normal": {
+                "precision": 0.7911392405063291,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.8116883116883117,
+                "support": 150.0
+            },
+            "polyp": {
+                "precision": 0.9143835616438356,
+                "recall": 0.89,
+                "f1-score": 0.902027027027027,
+                "support": 300.0
+            },
+            "accuracy": 0.8711111111111111,
+            "macro avg": {
+                "precision": 0.8527614010750824,
+                "recall": 0.8616666666666667,
+                "f1-score": 0.8568576693576693,
+                "support": 450.0
+            },
+            "weighted avg": {
+                "precision": 0.8733021212646668,
+                "recall": 0.8711111111111111,
+                "f1-score": 0.8719141219141218,
+                "support": 450.0
+            }
+        }
+    },
+    "model_path": "models\\hog_svm\\endoscopy_hog_svm.joblib"
+}

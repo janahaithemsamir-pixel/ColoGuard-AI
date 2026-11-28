@@ -5,16 +5,16 @@
 
 ColoVision AI is an educational research prototype that combines multiple Deep Learning models with an intelligent AI Agent to support colorectal screening research.
 
-The system integrates two independent Deep Learning image-classification models:
+The system integrates two independently trained Deep Learning image-classification models:
 
 - **ColonCare AI:** Classifies colorectal histopathology images into Benign and Adenocarcinoma.
 - **EndoGuard AI:** Classifies colonoscopy images into Normal and Polyp.
 
-An AI Agent coordinates the analysis workflow, validates user input, routes each image to the appropriate model, evaluates prediction confidence, and generates structured screening-support reports.
+A programmed AI Agent coordinates the analysis workflow. It validates user input, routes each image to the selected model, evaluates prediction confidence, flags uncertain predictions, and generates structured screening-support reports.
 
-The project demonstrates how multiple Deep Learning models can be coordinated by an AI Agent to address a real-world healthcare-related problem.
+The project also includes an experimental comparison between ResNet18 and a traditional Machine Learning approach using HOG feature extraction and Support Vector Machine (SVM) classification.
 
-**Important:** ColoVision AI is an educational research prototype, not a medical diagnostic system.
+**Important:** ColoVision AI is an educational research prototype, not a medical diagnostic system or clinically validated medical device.
 
 ---
 
@@ -34,6 +34,7 @@ ColonCare AI analyzes colorectal histopathology images and classifies them into 
 | Task | Binary image classification |
 | Input | Histopathology image |
 | Output | Benign or Adenocarcinoma |
+| Active checkpoint | `models/colon/best_model_grouped.pth` |
 
 ### 2.2 EndoGuard AI — Colonoscopy Image Classification
 
@@ -49,10 +50,11 @@ EndoGuard AI analyzes colonoscopy images and classifies them into two categories
 | Task | Binary image classification |
 | Input | Colonoscopy image |
 | Output | Normal or Polyp |
+| Active checkpoint | `models/endoscopy/best_model.pth` |
 
 ### 2.3 Intelligent AI Agent
 
-The AI Agent coordinates both Deep Learning models and manages the screening-support workflow.
+The AI Agent coordinates the two Deep Learning models and manages the screening-support workflow.
 
 Its responsibilities include:
 
@@ -64,18 +66,18 @@ Its responsibilities include:
 6. Evaluating the prediction confidence.
 7. Flagging low-confidence predictions for additional attention.
 8. Generating a structured screening-support report.
-9. Requiring professional human review for every prediction.
+9. Requiring human review for every prediction.
 
 The Agent uses a **70% confidence threshold** as an engineering rule:
 
-- Confidence below 70%: The prediction is flagged as low-confidence and requires additional attention.
-- Confidence of 70% or higher: The prediction is generated and presented for professional review.
+- **Confidence below 70%:** The prediction is flagged as low-confidence and requires additional attention.
+- **Confidence of 70% or higher:** The prediction is presented as ready for professional review.
 
 This threshold is not clinically validated.
 
-The AI Agent follows a rule-based decision workflow. It coordinates the selected Deep Learning model, evaluates its confidence score, and determines the appropriate next action.
+The AI Agent uses programmed, rule-based decision logic. It coordinates the selected Deep Learning model, evaluates its confidence score, and determines the appropriate next action. It is not a separately trained neural network or Machine Learning model.
 
-It does not independently diagnose medical conditions.
+The Agent does not independently diagnose medical conditions.
 
 ---
 
@@ -114,16 +116,19 @@ flowchart TD
     L --> N[Structured Screening-Support Report]
     M --> N
     N --> O[Display Results and JSON Download]
-    O --> P[Professional Human Review Required]
+    O --> P[Human Review Required]
 ```
 
-**Important:** The user selects the image type. The system does not automatically recognize whether an image is histopathology or colonoscopy.
+**Important design details:**
 
-Only the selected model processes each uploaded image. The two models are independently trained and are not automatically run together on the same image.
+- The user selects the image type. The system does not automatically recognize whether an image is histopathology or colonoscopy.
+- Only the selected model processes the uploaded image.
+- The two models are independently trained and are not automatically run together on the same image.
+- Human review remains required regardless of the prediction confidence.
 
 ---
 
-## 4. Deep Learning Architecture
+## 4. Deep Learning Architecture and Model Training
 
 Both classification models use the **ResNet18** convolutional neural network architecture.
 
@@ -146,9 +151,23 @@ The preprocessing pipeline includes:
 | Number of classes | 2 | 2 |
 | Training epochs | 15 | 9 |
 | Best validation loss epoch | 13 | 5 |
-| Model checkpoint | `models/colon/best_model.pth` | `models/endoscopy/best_model.pth` |
+| Active checkpoint | `best_model_grouped.pth` | `best_model.pth` |
 
 Both trained models are saved as PyTorch checkpoint files and loaded by the AI Agent during application execution.
+
+### Training Curves
+
+Training and validation loss and accuracy curves are generated from the recorded training histories.
+
+The graphs are available at:
+
+```text
+outputs/training_curves/
+    colon_training_curves.png
+    endoscopy_training_curves.png
+```
+
+These curves help illustrate the training process and model performance across epochs.
 
 ---
 
@@ -159,28 +178,31 @@ Both trained models are saved as PyTorch checkpoint files and loaded by the AI A
 | Python | Main programming language |
 | PyTorch | Deep Learning framework |
 | Torchvision | Image transformations and model utilities |
-| ResNet18 | Image classification architecture |
-| Computer Vision | Medical image analysis |
+| ResNet18 | Deep Learning image-classification architecture |
+| Scikit-learn | Traditional Machine Learning and evaluation utilities |
+| Scikit-image | HOG feature extraction |
+| Joblib | Saving experimental HOG + SVM models |
 | Streamlit | Web application interface |
 | Pillow (PIL) | Image loading and validation |
-| Scikit-learn | Evaluation and machine learning utilities |
+| NumPy | Numerical operations |
+| Pandas | Dataset and evaluation data handling |
 | Matplotlib | Data visualization |
 | Pytest | Automated software testing |
 
 ---
 
-## 6. Model Evaluation Results
+## 6. Model Evaluation and Experimental Comparison
 
-Both models were evaluated using their respective held-out test splits.
+Both ResNet18 models were evaluated using their respective held-out test splits.
 
-### 6.1 Overall Performance
+### 6.1 ResNet18 Independent Test Results
 
 | Metric | ColonCare | EndoGuard |
 |---|---:|---:|
-| Test Accuracy | 99.79% | 97.33% |
-| Test Images | 1,429 | 450 |
-| Correct Predictions | 1,426 | 438 |
-| Incorrect Predictions | 3 | 12 |
+| Test Accuracy | **98.44%** | **97.33%** |
+| Test Images | 1,414 | 450 |
+| Correct Predictions | 1,392 | 438 |
+| Incorrect Predictions | 22 | 12 |
 
 ### 6.2 ColonCare Confusion Matrix
 
@@ -188,14 +210,14 @@ Rows represent actual classes, and columns represent predicted classes.
 
 | Actual / Predicted | Benign | Adenocarcinoma |
 |---|---:|---:|
-| Benign | 716 | 0 |
-| Adenocarcinoma | 3 | 710 |
+| Benign | 696 | 0 |
+| Adenocarcinoma | 22 | 696 |
 
 **Error analysis:**
 
-- All three incorrect predictions were Adenocarcinoma images classified as Benign.
+- All 22 incorrect predictions were Adenocarcinoma images classified as Benign.
 - No Benign images were classified as Adenocarcinoma in this test split.
-- The three incorrect predictions had confidence scores of 57.65%, 53.57%, and 59.59%.
+- Adenocarcinoma recall was approximately 96.94%.
 
 These errors are particularly important because a malignant image classified as benign could be misleading in a screening-support context.
 
@@ -214,13 +236,72 @@ Rows represent actual classes, and columns represent predicted classes.
 - Seven Polyp images were classified as Normal.
 - Some incorrect predictions had high confidence, demonstrating that prediction confidence does not guarantee correctness.
 
-### 6.4 Evaluation Limitations
+### 6.4 Experimental Traditional Machine Learning Comparison: HOG + SVM
 
-These results represent performance on the selected test splits only.
+To compare Deep Learning with a traditional Machine Learning approach, an additional HOG + SVM pipeline was implemented.
+
+The pipeline consists of:
+
+1. Resizing the image to 128 × 128 pixels.
+2. Converting the image to grayscale.
+3. Extracting Histogram of Oriented Gradients (HOG) features.
+4. Standardizing the extracted features.
+5. Classifying the features using a Linear Support Vector Machine (LinearSVC).
+
+The HOG feature configuration uses:
+
+- Orientations: 9
+- Pixels per cell: 16 × 16
+- Cells per block: 2 × 2
+- Block normalization: L2-Hys
+- Feature vector length: 1,764
+
+The SVM regularization parameter was selected using validation data. The final model was evaluated on the held-out test data.
+
+| Dataset | ResNet18 Accuracy | HOG + SVM Accuracy |
+|---|---:|---:|
+| ColonCare | **98.44%** | 56.58% |
+| EndoGuard | **97.33%** | 87.11% |
+
+**Interpretation:**
+
+- ResNet18 achieved higher test accuracy on both selected datasets.
+- HOG + SVM provides a traditional Machine Learning baseline for comparison.
+- The performance difference illustrates the advantage of learned image representations for these particular classification tasks.
+
+HOG + SVM is an experimental comparison baseline. It is not used by the screening Agent to make application predictions.
+
+Its decision scores are not calibrated probabilities and must not be interpreted using the Agent's 70% confidence threshold.
+
+### 6.5 Five-Fold Group-Aware Cross-Validation
+
+Five-fold cross-validation was also performed using `StratifiedGroupKFold`.
+
+The purpose was to evaluate model performance across multiple group-aware validation folds while keeping identified groups together within each fold.
+
+This evaluation is separate from the fixed independent test split and does not establish patient-level independence.
+
+| Metric | ColonCare | EndoGuard |
+|---|---:|---:|
+| Cross-validation folds | 5 | 5 |
+| Images used | 8,111 | 2,547 |
+| Mean Accuracy | **99.45%** | **96.07%** |
+| Accuracy Standard Deviation | ±0.31 percentage points | ±1.37 percentage points |
+| Mean Macro F1 | 99.45% | 95.60% |
+
+The cross-validation results are separate from the independent test results reported in Section 6.1. They must not be substituted for, or combined with, the held-out test accuracy.
+
+### 6.6 Evaluation Limitations
+
+These results represent performance on the selected datasets and evaluation splits only.
 
 They do not establish clinical effectiveness or diagnostic reliability.
 
-Potential dataset-related limitations, including source-level and patient-level dependence, must be considered when interpreting the reported accuracy.
+In particular:
+
+- ColonCare's group-aware split prevents identified original tissue tile groups from crossing the train, validation, and test sets. However, these groups are not patient IDs, and patient-level independence cannot be established from the available LC25000 data.
+- EndoGuard's group-aware cross-validation keeps identified image groups together, but the available local data does not establish patient-level or video-level independence.
+- High accuracy on these datasets does not guarantee performance on images from other hospitals, devices, populations, or clinical environments.
 
 ---
 
@@ -235,20 +316,33 @@ Potential dataset-related limitations, including source-level and patient-level 
 **Dataset link:**  
 https://huggingface.co/datasets/haoling1/LC25000
 
-Selected data:
+Selected categories:
 
-- 10,000 colorectal histopathology images.
-- 5,000 Benign images.
-- 5,000 Adenocarcinoma images.
-- Image resolution: 768 × 768 pixels.
+- Benign
+- Adenocarcinoma
 
-**Dataset limitation:**
+The original dataset contains colorectal histopathology images with augmented versions derived from a smaller number of original tissue images.
 
-The selected images include augmented versions derived from a smaller number of original images.
+For the final group-aware ColonCare split:
 
-Exact duplicates and perceptually similar images were checked during dataset splitting, and perceptual-hash groups were kept within individual splits.
+- Total images used: 9,525.
+- Training images: 6,678.
+- Validation images: 1,433.
+- Test images: 1,414.
+- Original tissue tile groups: 506.
 
-However, complete source-level and patient-level independence could not be established. This may affect the interpretation of the evaluation results.
+The group distribution is:
+
+| Split | Images | Original Tissue Tile Groups |
+|---|---:|---:|
+| Training | 6,678 | 352 |
+| Validation | 1,433 | 77 |
+| Testing | 1,414 | 77 |
+| **Total** | **9,525** | **506** |
+
+The group-aware split keeps images belonging to the same identified original tissue tile group within one split.
+
+**Dataset limitation:** These group identifiers represent original tissue tile groups, not patient identifiers. Patient-level independence cannot be established because patient IDs are not available in the dataset used for this project.
 
 ### 7.2 EndoGuard — Kvasir v2
 
@@ -273,40 +367,55 @@ Selected classes:
 
 Dataset preparation:
 
-- 3,000 selected images before exact duplicate exclusion.
+- 1,000 Normal images.
+- 2,000 Polyp images before exact duplicate exclusion.
+- 3,000 selected images before duplicate removal.
 - 3 exact duplicates excluded.
 - 2,997 unique images retained.
 
-**Dataset limitation:**
+The fixed dataset split contains:
 
-Patient-level or video-level independence between training, validation, and test images has not been established.
+| Split | Images |
+|---|---:|
+| Training | 2,097 |
+| Validation | 450 |
+| Testing | 450 |
+| **Total** | **2,997** |
+
+**Dataset limitation:** Patient-level or video-level independence between the fixed training, validation, and test splits has not been established from the available local dataset information.
 
 ### 7.3 Dataset Splitting and Integrity Checks
 
-Both datasets were prepared using a class-aware splitting strategy with a target distribution of:
-
-- 70% Training
-- 15% Validation
-- 15% Testing
-
-The splitting process used:
+The dataset preparation process includes:
 
 - Random seed 42.
 - Exact duplicate detection using SHA-256 hashes.
-- Perceptual duplicate detection using image hashes.
-- Group-aware splitting to keep identified perceptually similar images within the same split.
+- Perceptual duplicate analysis.
+- Group-aware splitting to keep identified original tissue tile groups within the same split for ColonCare.
 - Checks for missing image files and duplicate hashes across splits.
 
-The resulting split files are available in:
+The final ColonCare split is group-aware to prevent identified original tissue tile groups from crossing splits.
+
+The EndoGuard fixed split uses the prepared class distribution described above. Group-aware cross-validation is performed separately for its cross-validation evaluation.
+
+The resulting split and preparation files include:
 
 ```text
 outputs/splits/
-    colon_split.csv
+    colon_split_grouped.csv
     endoscopy_split.csv
     excluded_exact_duplicates.csv
 ```
 
-These checks improve split integrity but do not prove patient-level or complete source-level independence.
+The ColonCare group mapping file is:
+
+```text
+lc25000_image_groups.csv
+```
+
+These files support reproducibility of the dataset preparation and evaluation process.
+
+Dataset files themselves are not included in the GitHub repository and must be obtained separately.
 
 ---
 
@@ -328,8 +437,16 @@ Users can:
 
 The application provides two analysis options based on the selected image type:
 
-- ColonCare AI — Histopathology analysis.
-- EndoGuard AI — Colonoscopy analysis.
+- **ColonCare AI** — Histopathology analysis.
+- **EndoGuard AI** — Colonoscopy analysis.
+
+The application also includes:
+
+- Experimental ResNet18 versus HOG + SVM comparison.
+- Confusion matrices for the experimental models.
+- Training and validation curves.
+- Five-fold cross-validation results.
+- Independent test evaluation summaries.
 
 ---
 
@@ -355,7 +472,7 @@ Additional integration checks verified that:
 
 - Both trained models could load and perform inference.
 - The application correctly handled predictions from both models.
-- Low-confidence predictions from both models were flagged by the AI Agent.
+- Representative predictions from both models were displayed correctly.
 - Human review remained required for every prediction.
 
 Run the automated tests using:
@@ -363,6 +480,8 @@ Run the automated tests using:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+The tests verify software behavior and selected model-integration paths. They do not establish clinical safety or diagnostic effectiveness.
 
 ---
 
@@ -377,14 +496,19 @@ The project was developed and tested in the following environment:
 | PyTorch | 2.15.0+cu132 |
 | Torchvision | 0.29.2+cu132 |
 | Streamlit | 1.67.0 |
+| Scikit-learn | 1.9.1 |
+| Scikit-image | 0.26.0 |
+| Joblib | 1.6.0 |
+| Pandas | 3.1.1 |
+| Matplotlib | 3.11.2 |
 | GPU | NVIDIA Quadro T2000 |
 | GPU Memory | 4 GB |
 | CPU | Intel Core i7-10850H |
 | RAM | 16 GB |
 
-The project uses CUDA-enabled PyTorch in the development environment.
+The development environment uses CUDA-enabled PyTorch.
 
-Installing the exact CUDA-enabled PyTorch build on another computer may require a compatible PyTorch installation configuration.
+The pinned PyTorch and Torchvision versions in `requirements.txt` are specific to the development setup. Installing the project on another computer may require installing a compatible PyTorch and Torchvision build for that computer's operating system and hardware.
 
 ---
 
@@ -395,10 +519,30 @@ Installing the exact CUDA-enabled PyTorch build on another computer may require 
 - Python installed.
 - Project dependencies installed.
 - Trained model checkpoints available in the `models` directory.
+- Required evaluation JSON files and training curve images available in the `outputs` directory.
+
+### Install Dependencies
+
+Create and activate a virtual environment if necessary:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install a PyTorch and Torchvision build compatible with the target computer using the official PyTorch installation instructions.
+
+The current `requirements.txt` contains the CUDA-enabled versions used in the development environment. If using a different hardware configuration, adjust the PyTorch and Torchvision entries in `requirements.txt` to match the installed versions before installing the remaining dependencies.
+
+Then install the project requirements:
+
+```powershell
+pip install -r requirements.txt
+```
 
 ### Run the Application
 
-From the project root directory, activate the virtual environment if necessary, then execute:
+From the project root directory:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app\main.py
@@ -416,14 +560,51 @@ http://localhost:8501
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-**Note:** The trained model checkpoints must be present at:
+### Required Application Files
+
+The application requires the active ResNet18 checkpoints:
 
 ```text
-models/colon/best_model.pth
-models/endoscopy/best_model.pth
+models/
+    colon/
+        best_model_grouped.pth
+    endoscopy/
+        best_model.pth
 ```
 
-The datasets are not included in the GitHub repository. They must be obtained separately if model training or dataset preparation is required.
+It also reads saved evaluation and visualization artifacts:
+
+```text
+outputs/
+    cross_validation/
+        colon_5fold_results.json
+        endoscopy_5fold_results.json
+
+    reports/
+        colon_grouped_test_results.json
+        endoscopy_test_results.json
+        colon_hog_svm_test_results.json
+        endoscopy_hog_svm_test_results.json
+
+    training_curves/
+        colon_training_curves.png
+        endoscopy_training_curves.png
+```
+
+The HOG + SVM `.joblib` files are saved experimental model artifacts. The Streamlit application uses the saved HOG evaluation JSON files for its comparison section; it does not load the `.joblib` models during normal inference.
+
+### Dataset and Reproduction Files
+
+The datasets are not included in the GitHub repository and must be obtained separately for dataset preparation or model training.
+
+The following files are needed to reproduce the final ColonCare group-aware split and its training/evaluation workflow:
+
+```text
+lc25000_image_groups.csv
+outputs/splits/colon_split_grouped.csv
+```
+
+The grouped split manifest and mapping file contain dataset metadata rather than the original image data. They should be included in the repository if the project is intended to be reproducible from its documented scripts.
 
 ---
 
@@ -437,12 +618,15 @@ The following limitations apply:
 - The user must select the correct image type.
 - High prediction confidence does not guarantee a correct prediction.
 - The 70% confidence threshold is an engineering setting, not a clinically validated threshold.
+- Model confidence scores are not necessarily calibrated probabilities or measures of clinical certainty.
 - Dataset limitations may affect the interpretation of evaluation results.
-- Patient-level and complete source-level independence have not been established.
-- The reported test accuracy does not demonstrate clinical effectiveness.
+- ColonCare group identifiers represent original tissue tile groups, not patient IDs.
+- Patient-level independence has not been established for either dataset.
+- The reported test accuracy and cross-validation results do not demonstrate clinical effectiveness.
+- The HOG + SVM baseline is experimental and is not used by the screening Agent.
 - All predictions require review by a qualified healthcare professional.
 
-The system must not be used to make medical decisions or replace professional medical assessment.
+The system must not be used to make medical decisions, replace professional medical assessment, or determine patient treatment.
 
 ---
 
@@ -450,6 +634,6 @@ The system must not be used to make medical decisions or replace professional me
 
 The main goal of ColoVision AI is to demonstrate how multiple independently trained Deep Learning models can be coordinated by an intelligent AI Agent to create a structured, confidence-aware screening-support workflow.
 
-By integrating histopathology classification, colonoscopy image classification, confidence evaluation, automated reporting, and human review requirements, the project demonstrates a practical application of Artificial Intelligence and Deep Learning in healthcare-related research.
+By integrating histopathology classification, colonoscopy image classification, confidence evaluation, automated reporting, traditional Machine Learning comparison, cross-validation, and human review requirements, the project demonstrates a practical application of Artificial Intelligence and Deep Learning in healthcare-related research.
 
 **ColoVision AI — Combining Deep Learning and Intelligent Agents for Colorectal Screening Support.**

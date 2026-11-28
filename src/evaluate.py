@@ -1,4 +1,5 @@
-﻿import json
+﻿
+import json
 from pathlib import Path
 
 import torch
@@ -19,7 +20,17 @@ def evaluate_model(dataset_name):
 
     print(f"\n========== {dataset_name.upper()} TEST EVALUATION ==========")
 
-    loaders = create_data_loaders(dataset_name)
+    manifest_override = (
+        "outputs/splits/colon_split_grouped.csv"
+        if dataset_name == "colon"
+        else None
+    )
+
+    loaders = create_data_loaders(
+        dataset_name,
+        manifest_override=manifest_override
+    )
+
     test_loader = loaders["test"]
 
     model = create_resnet18(
@@ -27,8 +38,14 @@ def evaluate_model(dataset_name):
         pretrained=False
     ).to(device)
 
+    checkpoint_name = (
+        "best_model_grouped.pth"
+        if dataset_name == "colon"
+        else "best_model.pth"
+    )
+
     checkpoint_path = (
-        Path("models") / dataset_name / "best_model.pth"
+        Path("models") / dataset_name / checkpoint_name
     )
 
     if not checkpoint_path.exists():
@@ -116,9 +133,14 @@ def evaluate_model(dataset_name):
         "classification_report": report
     }
 
+    results_filename = (
+        "colon_grouped_test_results.json"
+        if dataset_name == "colon"
+        else f"{dataset_name}_test_results.json"
+    )
+
     output_path = (
-        Path("outputs") / "reports" /
-        f"{dataset_name}_test_results.json"
+        Path("outputs") / "reports" / results_filename
     )
 
     output_path.parent.mkdir(

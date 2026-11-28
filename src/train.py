@@ -1,4 +1,5 @@
-﻿import json
+﻿
+import json
 import sys
 from pathlib import Path
 
@@ -40,7 +41,16 @@ def main():
 
     print(f"\n========== {dataset_name.upper()} TRAINING ==========")
 
-    loaders = create_data_loaders(dataset_name)
+    manifest_override = (
+        "outputs/splits/colon_split_grouped.csv"
+        if dataset_name == "colon"
+        else None
+    )
+
+    loaders = create_data_loaders(
+        dataset_name,
+        manifest_override=manifest_override
+    )
 
     train_dataset = loaders["train"].dataset
 
@@ -67,8 +77,14 @@ def main():
         weight_decay=0.0001
     )
 
+    checkpoint_name = (
+        "best_model_grouped.pth"
+        if dataset_name == "colon"
+        else "best_model.pth"
+    )
+
     checkpoint_path = (
-        Path("models") / dataset_name / "best_model.pth"
+        Path("models") / dataset_name / checkpoint_name
     )
 
     print("\nStarting full training...")
@@ -84,9 +100,14 @@ def main():
         checkpoint_path=checkpoint_path
     )
 
+    history_filename = (
+        "colon_grouped_training_history.json"
+        if dataset_name == "colon"
+        else f"{dataset_name}_training_history.json"
+    )
+
     history_path = (
-        Path("outputs") / "reports" /
-        f"{dataset_name}_training_history.json"
+        Path("outputs") / "reports" / history_filename
     )
 
     history_path.parent.mkdir(

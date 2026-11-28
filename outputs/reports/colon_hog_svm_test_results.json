@@ -1,0 +1,95 @@
+{
+    "dataset": "colon",
+    "model": "HOG + Linear SVM",
+    "class_names": [
+        "benign",
+        "adenocarcinoma"
+    ],
+    "image_size": [
+        128,
+        128
+    ],
+    "hog_settings": {
+        "orientations": 9,
+        "pixels_per_cell": [
+            16,
+            16
+        ],
+        "cells_per_block": [
+            2,
+            2
+        ],
+        "block_norm": "L2-Hys"
+    },
+    "selected_C": 0.01,
+    "validation_tuning": [
+        {
+            "C": 0.01,
+            "validation_accuracy": 0.6085136078157711,
+            "validation_macro_f1": 0.6084213141224692
+        },
+        {
+            "C": 0.1,
+            "validation_accuracy": 0.5910676901605024,
+            "validation_macro_f1": 0.5910515591640824
+        },
+        {
+            "C": 1.0,
+            "validation_accuracy": 0.5931612002791347,
+            "validation_macro_f1": 0.5931612002791347
+        },
+        {
+            "C": 10.0,
+            "validation_accuracy": 0.5917655268667132,
+            "validation_macro_f1": 0.5917647316634891
+        }
+    ],
+    "train_images": 6678,
+    "validation_images": 1433,
+    "final_training_images": 8111,
+    "test_images": 1414,
+    "test_metrics": {
+        "accuracy": 0.5657708628005658,
+        "macro_precision": 0.5655507915567282,
+        "macro_recall": 0.5652254826625684,
+        "macro_f1": 0.5649344141370407,
+        "confusion_matrix": [
+            [
+                369,
+                327
+            ],
+            [
+                287,
+                431
+            ]
+        ],
+        "classification_report": {
+            "benign": {
+                "precision": 0.5625,
+                "recall": 0.5301724137931034,
+                "f1-score": 0.5458579881656804,
+                "support": 696.0
+            },
+            "adenocarcinoma": {
+                "precision": 0.5686015831134564,
+                "recall": 0.6002785515320335,
+                "f1-score": 0.5840108401084011,
+                "support": 718.0
+            },
+            "accuracy": 0.5657708628005658,
+            "macro avg": {
+                "precision": 0.5655507915567282,
+                "recall": 0.5652254826625684,
+                "f1-score": 0.5649344141370407,
+                "support": 1414.0
+            },
+            "weighted avg": {
+                "precision": 0.5655982579034383,
+                "recall": 0.5657708628005658,
+                "f1-score": 0.5652312185015174,
+                "support": 1414.0
+            }
+        }
+    },
+    "model_path": "models\\hog_svm\\colon_hog_svm.joblib"
+}

@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+﻿
+from pathlib import Path
 
 import torch
 from PIL import Image
@@ -34,10 +35,16 @@ class ModelManager:
                 pretrained=False
             ).to(self.device)
 
+            checkpoint_filename = (
+                "best_model_grouped.pth"
+                if dataset_name == "colon"
+                else "best_model.pth"
+            )
+
             checkpoint_path = (
                 Path("models") /
                 dataset_name /
-                "best_model.pth"
+                checkpoint_filename
             )
 
             if not checkpoint_path.is_file():
