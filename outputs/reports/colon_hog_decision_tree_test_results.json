@@ -1,0 +1,823 @@
+{
+    "dataset": "colon",
+    "model": "HOG + Decision Tree",
+    "class_names": [
+        "benign",
+        "adenocarcinoma"
+    ],
+    "image_size": [
+        128,
+        128
+    ],
+    "hog_settings": {
+        "orientations": 9,
+        "pixels_per_cell": [
+            16,
+            16
+        ],
+        "cells_per_block": [
+            2,
+            2
+        ],
+        "block_norm": "L2-Hys"
+    },
+    "parameter_grid": {
+        "criterion": [
+            "gini",
+            "entropy"
+        ],
+        "max_depth": [
+            5,
+            10,
+            20,
+            null
+        ],
+        "min_samples_split": [
+            2,
+            5,
+            10
+        ],
+        "min_samples_leaf": [
+            1,
+            2,
+            5
+        ]
+    },
+    "best_parameters": {
+        "criterion": "gini",
+        "max_depth": 10,
+        "min_samples_split": 10,
+        "min_samples_leaf": 2
+    },
+    "best_validation_macro_f1": 0.6031302234000493,
+    "validation_tuning": [
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5659455687369156,
+            "validation_macro_f1": 0.5592208331684931
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "min_samples_split": 2,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5666434054431263,
+            "validation_macro_f1": 0.5598522112666652
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "min_samples_split": 2,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5659455687369156,
+            "validation_macro_f1": 0.5589084725900765
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "min_samples_split": 5,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5659455687369156,
+            "validation_macro_f1": 0.5592208331684931
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "min_samples_split": 5,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5666434054431263,
+            "validation_macro_f1": 0.5598522112666652
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "min_samples_split": 5,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5659455687369156,
+            "validation_macro_f1": 0.5589084725900765
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "min_samples_split": 10,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5666434054431263,
+            "validation_macro_f1": 0.5598522112666652
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "min_samples_split": 10,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5666434054431263,
+            "validation_macro_f1": 0.5598522112666652
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 5,
+                "min_samples_split": 10,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5659455687369156,
+            "validation_macro_f1": 0.5589084725900765
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 10,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.6001395673412422,
+            "validation_macro_f1": 0.5987608683010879
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 10,
+                "min_samples_split": 2,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5931612002791347,
+            "validation_macro_f1": 0.5910069795801873
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 10,
+                "min_samples_split": 2,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5882763433356595,
+            "validation_macro_f1": 0.5855132856162368
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 10,
+                "min_samples_split": 5,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.6001395673412422,
+            "validation_macro_f1": 0.5982606653505456
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 10,
+                "min_samples_split": 5,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5966503838101884,
+            "validation_macro_f1": 0.5945557252506266
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 10,
+                "min_samples_split": 5,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5882763433356595,
+            "validation_macro_f1": 0.5855132856162368
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 10,
+                "min_samples_split": 10,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.6029309141660851,
+            "validation_macro_f1": 0.6009878203406037
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 10,
+                "min_samples_split": 10,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.6050244242847174,
+            "validation_macro_f1": 0.6031302234000493
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 10,
+                "min_samples_split": 10,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5882763433356595,
+            "validation_macro_f1": 0.5855132856162368
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 20,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5973482205163991,
+            "validation_macro_f1": 0.5973411614485454
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 20,
+                "min_samples_split": 2,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.59804605722261,
+            "validation_macro_f1": 0.5980364656381487
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 20,
+                "min_samples_split": 2,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5854849965108164,
+            "validation_macro_f1": 0.5854751051893408
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 20,
+                "min_samples_split": 5,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.586880669923238,
+            "validation_macro_f1": 0.5868788593022576
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 20,
+                "min_samples_split": 5,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5882763433356595,
+            "validation_macro_f1": 0.5882183908045977
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 20,
+                "min_samples_split": 5,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5854849965108164,
+            "validation_macro_f1": 0.5854751051893408
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 20,
+                "min_samples_split": 10,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5966503838101884,
+            "validation_macro_f1": 0.596617185825882
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 20,
+                "min_samples_split": 10,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5987438939288207,
+            "validation_macro_f1": 0.598743112318814
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": 20,
+                "min_samples_split": 10,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5854849965108164,
+            "validation_macro_f1": 0.5854751051893408
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.581297976273552,
+            "validation_macro_f1": 0.5811492819423605
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.584089323098395,
+            "validation_macro_f1": 0.5840161938271748
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5826936496859735,
+            "validation_macro_f1": 0.5826690588340716
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 5,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5896720167480809,
+            "validation_macro_f1": 0.5895470912832024
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 5,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5778087927424983,
+            "validation_macro_f1": 0.5778079703528392
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 5,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5826936496859735,
+            "validation_macro_f1": 0.5826690588340716
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 10,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.59804605722261,
+            "validation_macro_f1": 0.5980129741102215
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 10,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5854849965108164,
+            "validation_macro_f1": 0.5853959576200849
+        },
+        {
+            "parameters": {
+                "criterion": "gini",
+                "max_depth": null,
+                "min_samples_split": 10,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5826936496859735,
+            "validation_macro_f1": 0.5826690588340716
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 5,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.572923935799023,
+            "validation_macro_f1": 0.5676005616780921
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 5,
+                "min_samples_split": 2,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.572923935799023,
+            "validation_macro_f1": 0.5676005616780921
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 5,
+                "min_samples_split": 2,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.572923935799023,
+            "validation_macro_f1": 0.5676005616780921
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 5,
+                "min_samples_split": 5,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.572923935799023,
+            "validation_macro_f1": 0.5676005616780921
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 5,
+                "min_samples_split": 5,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.572923935799023,
+            "validation_macro_f1": 0.5676005616780921
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 5,
+                "min_samples_split": 5,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.572923935799023,
+            "validation_macro_f1": 0.5676005616780921
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 5,
+                "min_samples_split": 10,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.572923935799023,
+            "validation_macro_f1": 0.5676005616780921
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 5,
+                "min_samples_split": 10,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.572923935799023,
+            "validation_macro_f1": 0.5676005616780921
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 5,
+                "min_samples_split": 10,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.572923935799023,
+            "validation_macro_f1": 0.5676005616780921
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 10,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.592463363572924,
+            "validation_macro_f1": 0.5918175433120025
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 10,
+                "min_samples_split": 2,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5910676901605024,
+            "validation_macro_f1": 0.5904644022035987
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 10,
+                "min_samples_split": 2,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5931612002791347,
+            "validation_macro_f1": 0.5926652946456563
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 10,
+                "min_samples_split": 5,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5959525471039777,
+            "validation_macro_f1": 0.5951947776322242
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 10,
+                "min_samples_split": 5,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5973482205163991,
+            "validation_macro_f1": 0.5963291599639702
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 10,
+                "min_samples_split": 5,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5931612002791347,
+            "validation_macro_f1": 0.5926652946456563
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 10,
+                "min_samples_split": 10,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5910676901605024,
+            "validation_macro_f1": 0.5903253441365072
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 10,
+                "min_samples_split": 10,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5938590369853455,
+            "validation_macro_f1": 0.5931693925096877
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 10,
+                "min_samples_split": 10,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5931612002791347,
+            "validation_macro_f1": 0.5926652946456563
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 20,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5910676901605024,
+            "validation_macro_f1": 0.5907326611456822
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 20,
+                "min_samples_split": 2,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.581297976273552,
+            "validation_macro_f1": 0.5812080380000857
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 20,
+                "min_samples_split": 2,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5833914863921842,
+            "validation_macro_f1": 0.5830333012465121
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 20,
+                "min_samples_split": 5,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5792044661549197,
+            "validation_macro_f1": 0.5785139930492043
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 20,
+                "min_samples_split": 5,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5757152826238661,
+            "validation_macro_f1": 0.5756059543293586
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 20,
+                "min_samples_split": 5,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5833914863921842,
+            "validation_macro_f1": 0.5830333012465121
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 20,
+                "min_samples_split": 10,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5826936496859735,
+            "validation_macro_f1": 0.5826479205791364
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 20,
+                "min_samples_split": 10,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5750174459176552,
+            "validation_macro_f1": 0.5750166180907093
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": 20,
+                "min_samples_split": 10,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5833914863921842,
+            "validation_macro_f1": 0.5830333012465121
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5743196092114445,
+            "validation_macro_f1": 0.5736916132153502
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5826936496859735,
+            "validation_macro_f1": 0.5822817266108495
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": null,
+                "min_samples_split": 2,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5889741800418702,
+            "validation_macro_f1": 0.5884322344858188
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": null,
+                "min_samples_split": 5,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5875785066294487,
+            "validation_macro_f1": 0.5873180543935195
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": null,
+                "min_samples_split": 5,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.592463363572924,
+            "validation_macro_f1": 0.5923186344238975
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": null,
+                "min_samples_split": 5,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5889741800418702,
+            "validation_macro_f1": 0.5884322344858188
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": null,
+                "min_samples_split": 10,
+                "min_samples_leaf": 1
+            },
+            "validation_accuracy": 0.5778087927424983,
+            "validation_macro_f1": 0.5775117017414335
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": null,
+                "min_samples_split": 10,
+                "min_samples_leaf": 2
+            },
+            "validation_accuracy": 0.5819958129797628,
+            "validation_macro_f1": 0.5818785306537588
+        },
+        {
+            "parameters": {
+                "criterion": "entropy",
+                "max_depth": null,
+                "min_samples_split": 10,
+                "min_samples_leaf": 5
+            },
+            "validation_accuracy": 0.5889741800418702,
+            "validation_macro_f1": 0.5884322344858188
+        }
+    ],
+    "train_images": 6678,
+    "validation_images": 1433,
+    "final_training_images": 8111,
+    "test_images": 1414,
+    "test_metrics": {
+        "accuracy": 0.5671852899575672,
+        "macro_precision": 0.5687200906724876,
+        "macro_recall": 0.5655176415970288,
+        "macro_f1": 0.5612836501901141,
+        "confusion_matrix": [
+            [
+                319,
+                377
+            ],
+            [
+                235,
+                483
+            ]
+        ],
+        "classification_report": {
+            "benign": {
+                "precision": 0.575812274368231,
+                "recall": 0.4583333333333333,
+                "f1-score": 0.5104,
+                "support": 696.0
+            },
+            "adenocarcinoma": {
+                "precision": 0.5616279069767441,
+                "recall": 0.6727019498607242,
+                "f1-score": 0.6121673003802282,
+                "support": 718.0
+            },
+            "accuracy": 0.5671852899575672,
+            "macro avg": {
+                "precision": 0.5687200906724876,
+                "recall": 0.5655176415970288,
+                "f1-score": 0.5612836501901141,
+                "support": 1414.0
+            },
+            "weighted avg": {
+                "precision": 0.5686097455230489,
+                "recall": 0.5671852899575672,
+                "f1-score": 0.5620753335735529,
+                "support": 1414.0
+            }
+        }
+    },
+    "model_path": "models\\hog_decision_tree\\colon_hog_decision_tree.joblib"
+}

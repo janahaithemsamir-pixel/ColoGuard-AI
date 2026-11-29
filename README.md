@@ -12,7 +12,7 @@ The system integrates two independently trained Deep Learning image-classificati
 
 A programmed AI Agent coordinates the analysis workflow. It validates user input, routes each image to the selected model, evaluates prediction confidence, flags uncertain predictions, and generates structured screening-support reports.
 
-The project also includes an experimental comparison between ResNet18 and a traditional Machine Learning approach using HOG feature extraction and Support Vector Machine (SVM) classification.
+The project also includes an experimental comparison between ResNet18 and two traditional Machine Learning approaches using Histogram of Oriented Gradients (HOG) feature extraction with Linear Support Vector Machine (SVM) and Decision Tree classifiers.
 
 **Important:** ColoVision AI is an educational research prototype, not a medical diagnostic system or clinically validated medical device.
 
@@ -181,7 +181,7 @@ These curves help illustrate the training process and model performance across e
 | ResNet18 | Deep Learning image-classification architecture |
 | Scikit-learn | Traditional Machine Learning and evaluation utilities |
 | Scikit-image | HOG feature extraction |
-| Joblib | Saving experimental HOG + SVM models |
+| Joblib | Saving experimental HOG + SVM and HOG + Decision Tree models |
 | Streamlit | Web application interface |
 | Pillow (PIL) | Image loading and validation |
 | NumPy | Numerical operations |
@@ -236,17 +236,22 @@ Rows represent actual classes, and columns represent predicted classes.
 - Seven Polyp images were classified as Normal.
 - Some incorrect predictions had high confidence, demonstrating that prediction confidence does not guarantee correctness.
 
-### 6.4 Experimental Traditional Machine Learning Comparison: HOG + SVM
+### 6.4 Experimental Traditional Machine Learning Comparison
 
-To compare Deep Learning with a traditional Machine Learning approach, an additional HOG + SVM pipeline was implemented.
+To compare Deep Learning with traditional Machine Learning approaches, two HOG-based classification pipelines were implemented:
 
-The pipeline consists of:
+1. HOG + Linear Support Vector Machine (SVM).
+2. HOG + Decision Tree.
+
+Both approaches use handcrafted image features extracted using Histogram of Oriented Gradients (HOG).
+
+#### HOG Feature Extraction
+
+The shared feature extraction pipeline consists of:
 
 1. Resizing the image to 128 × 128 pixels.
 2. Converting the image to grayscale.
 3. Extracting Histogram of Oriented Gradients (HOG) features.
-4. Standardizing the extracted features.
-5. Classifying the features using a Linear Support Vector Machine (LinearSVC).
 
 The HOG feature configuration uses:
 
@@ -256,26 +261,77 @@ The HOG feature configuration uses:
 - Block normalization: L2-Hys
 - Feature vector length: 1,764
 
-The SVM regularization parameter was selected using validation data. The final model was evaluated on the held-out test data.
+#### HOG + Linear SVM
 
-| Dataset | ResNet18 Accuracy | HOG + SVM Accuracy |
-|---|---:|---:|
-| ColonCare | **98.44%** | 56.58% |
-| EndoGuard | **97.33%** | 87.11% |
+The HOG + SVM pipeline consists of:
 
-**Interpretation:**
+1. HOG feature extraction.
+2. Feature standardization using StandardScaler.
+3. Classification using a Linear Support Vector Machine (LinearSVC).
 
-- ResNet18 achieved higher test accuracy on both selected datasets.
-- HOG + SVM provides a traditional Machine Learning baseline for comparison.
-- The performance difference illustrates the advantage of learned image representations for these particular classification tasks.
+The SVM regularization parameter was selected using validation data from the values:
 
-HOG + SVM is an experimental comparison baseline. It is not used by the screening Agent to make application predictions.
+`C = {0.01, 0.1, 1.0, 10.0}`
 
-Its decision scores are not calibrated probabilities and must not be interpreted using the Agent's 70% confidence threshold.
+The selected model was refitted using the training and validation data before evaluation on the held-out test set.
+
+#### HOG + Decision Tree
+
+The HOG + Decision Tree pipeline uses the same extracted HOG features but classifies them using a Decision Tree classifier.
+
+Unlike the SVM pipeline, feature standardization is not required for the Decision Tree.
+
+Hyperparameter selection was performed using validation data. The evaluated configurations included:
+
+- Criterion: Gini and Entropy.
+- Maximum depth: 5, 10, 20, and None.
+- Minimum samples split: 2, 5, and 10.
+- Minimum samples leaf: 1, 2, and 5.
+
+The selected Decision Tree model was refitted using the training and validation data before evaluation on the held-out test set.
+
+#### Experimental Test Accuracy Comparison
+
+| Dataset | ResNet18 | HOG + SVM | HOG + Decision Tree |
+|---|---:|---:|---:|
+| ColonCare | **98.44%** | 56.58% | 56.72% |
+| EndoGuard | **97.33%** | 87.11% | 80.89% |
+
+All three approaches were evaluated on the corresponding held-out test datasets.
+
+#### Experimental Results Interpretation
+
+**ColonCare:**
+
+- ResNet18 achieved the highest test accuracy at 98.44%.
+- HOG + Decision Tree achieved 56.72%.
+- HOG + SVM achieved 56.58%.
+- The difference between the two traditional approaches was very small.
+
+**EndoGuard:**
+
+- ResNet18 achieved the highest test accuracy at 97.33%.
+- HOG + SVM achieved 87.11%.
+- HOG + Decision Tree achieved 80.89%.
+- HOG + SVM outperformed the Decision Tree baseline on this dataset.
+
+**Overall interpretation:**
+
+ResNet18 outperformed both traditional Machine Learning baselines on both datasets under the evaluated experimental settings.
+
+HOG extracts handcrafted image gradient and shape features. SVM and Decision Tree use these extracted features for classification.
+
+In contrast, ResNet18 learns image representations through deep neural network layers.
+
+These results demonstrate the advantage of the tested Deep Learning approach on the selected datasets and evaluation splits. They do not establish general clinical performance.
+
+Both HOG-based approaches are experimental comparison baselines only. They are not used to generate screening predictions or AI Agent decisions. ResNet18 remains the primary model used by the Agent.
+
+---
 
 ### 6.5 Five-Fold Group-Aware Cross-Validation
 
-Five-fold cross-validation was also performed using `StratifiedGroupKFold`.
+Five-fold cross-validation was performed using `StratifiedGroupKFold`.
 
 The purpose was to evaluate model performance across multiple group-aware validation folds while keeping identified groups together within each fold.
 
@@ -442,8 +498,9 @@ The application provides two analysis options based on the selected image type:
 
 The application also includes:
 
-- Experimental ResNet18 versus HOG + SVM comparison.
-- Confusion matrices for the experimental models.
+- Experimental ResNet18, HOG + SVM, and HOG + Decision Tree comparison.
+- Accuracy comparison tables and visualization.
+- Confusion matrices for the experimental approaches.
 - Training and validation curves.
 - Five-fold cross-validation results.
 - Independent test evaluation summaries.
@@ -585,13 +642,28 @@ outputs/
         endoscopy_test_results.json
         colon_hog_svm_test_results.json
         endoscopy_hog_svm_test_results.json
+        colon_hog_decision_tree_test_results.json
+        endoscopy_hog_decision_tree_test_results.json
 
     training_curves/
         colon_training_curves.png
         endoscopy_training_curves.png
 ```
 
-The HOG + SVM `.joblib` files are saved experimental model artifacts. The Streamlit application uses the saved HOG evaluation JSON files for its comparison section; it does not load the `.joblib` models during normal inference.
+The HOG-based `.joblib` files are saved experimental model artifacts:
+
+```text
+models/
+    hog_svm/
+        colon_hog_svm.joblib
+        endoscopy_hog_svm.joblib
+
+    hog_decision_tree/
+        colon_hog_decision_tree.joblib
+        endoscopy_hog_decision_tree.joblib
+```
+
+The Streamlit application uses the saved HOG evaluation JSON files for its comparison section. It does not load the HOG `.joblib` models during normal inference.
 
 ### Dataset and Reproduction Files
 
@@ -623,7 +695,7 @@ The following limitations apply:
 - ColonCare group identifiers represent original tissue tile groups, not patient IDs.
 - Patient-level independence has not been established for either dataset.
 - The reported test accuracy and cross-validation results do not demonstrate clinical effectiveness.
-- The HOG + SVM baseline is experimental and is not used by the screening Agent.
+- HOG + SVM and HOG + Decision Tree are experimental baselines and are not used by the screening Agent.
 - All predictions require review by a qualified healthcare professional.
 
 The system must not be used to make medical decisions, replace professional medical assessment, or determine patient treatment.

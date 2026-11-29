@@ -234,24 +234,28 @@ st.header("5. Experimental Model Comparison")
 
 st.markdown(
     """
-    This section compares ResNet18 (Deep Learning) with
-    HOG + Linear SVM (Traditional Machine Learning).
+    This section compares three approaches:
 
-    Both approaches were evaluated independently using their
-    corresponding test datasets.
+    - **ResNet18:** Deep Learning.
+    - **HOG + Linear SVM:** Traditional Machine Learning.
+    - **HOG + Decision Tree:** Traditional Machine Learning.
 
-    HOG + SVM is included as an experimental baseline only.
-    It does not influence the AI Agent's screening decisions.
+    All approaches were evaluated using their corresponding
+    test datasets.
+
+    The two HOG-based approaches are experimental comparison
+    baselines only. They do not influence the AI Agent's
+    screening decisions.
     """
 )
 
 
 # ============================================================
-# Load HOG + SVM Evaluation Reports
+# Load Experimental Model Evaluation Reports
 # ============================================================
 
-def load_hog_results(file_path):
-    """Load saved HOG + SVM evaluation results."""
+def load_model_results(file_path):
+    """Load saved experimental model evaluation results."""
 
     with open(file_path, "r", encoding="utf-8") as file:
         return json.load(file)
@@ -259,69 +263,98 @@ def load_hog_results(file_path):
 
 try:
 
-    colon_hog = load_hog_results(
+    # Load HOG + SVM results
+    colon_svm = load_model_results(
         Path("outputs/reports/colon_hog_svm_test_results.json")
     )
 
-    endoscopy_hog = load_hog_results(
+    endoscopy_svm = load_model_results(
         Path("outputs/reports/endoscopy_hog_svm_test_results.json")
     )
 
-    colon_metrics = colon_hog["test_metrics"]
-    endoscopy_metrics = endoscopy_hog["test_metrics"]
+    # Load HOG + Decision Tree results
+    colon_tree = load_model_results(
+        Path("outputs/reports/colon_hog_decision_tree_test_results.json")
+    )
+
+    endoscopy_tree = load_model_results(
+        Path("outputs/reports/endoscopy_hog_decision_tree_test_results.json")
+    )
+
+    # Extract test metrics
+    colon_svm_metrics = colon_svm["test_metrics"]
+    endoscopy_svm_metrics = endoscopy_svm["test_metrics"]
+
+    colon_tree_metrics = colon_tree["test_metrics"]
+    endoscopy_tree_metrics = endoscopy_tree["test_metrics"]
+
+    # ResNet18 independent test accuracy
+    colon_resnet_accuracy = 98.44
+    endoscopy_resnet_accuracy = 97.33
 
     # ========================================================
-    # Accuracy Comparison
+    # 5.1 Accuracy Comparison
     # ========================================================
 
-    st.subheader("Accuracy Comparison")
+    st.subheader("5.1 Accuracy Comparison")
 
     comparison_data = [
         {
             "Dataset": "ColonCare",
-            "Deep Learning (ResNet18)": "98.44%",
-            "Traditional ML (HOG + SVM)": (
-                f'{colon_metrics["accuracy"] * 100:.2f}%'
+            "ResNet18": f"{colon_resnet_accuracy:.2f}%",
+            "HOG + SVM": (
+                f'{colon_svm_metrics["accuracy"] * 100:.2f}%'
             ),
-            "Test Images": colon_hog["test_images"]
+            "HOG + Decision Tree": (
+                f'{colon_tree_metrics["accuracy"] * 100:.2f}%'
+            ),
+            "Test Images": colon_svm["test_images"]
         },
         {
             "Dataset": "EndoGuard",
-            "Deep Learning (ResNet18)": "97.33%",
-            "Traditional ML (HOG + SVM)": (
-                f'{endoscopy_metrics["accuracy"] * 100:.2f}%'
+            "ResNet18": f"{endoscopy_resnet_accuracy:.2f}%",
+            "HOG + SVM": (
+                f'{endoscopy_svm_metrics["accuracy"] * 100:.2f}%'
             ),
-            "Test Images": endoscopy_hog["test_images"]
+            "HOG + Decision Tree": (
+                f'{endoscopy_tree_metrics["accuracy"] * 100:.2f}%'
+            ),
+            "Test Images": endoscopy_svm["test_images"]
         }
     ]
 
     st.table(comparison_data)
 
-
     # ========================================================
-    # Accuracy Chart
+    # 5.2 Visual Accuracy Comparison
     # ========================================================
 
-    st.subheader("Visual Accuracy Comparison")
+    st.subheader("5.2 Visual Accuracy Comparison")
 
     chart_data = {
         "Dataset": [
             "ColonCare",
             "ColonCare",
+            "ColonCare",
+            "EndoGuard",
             "EndoGuard",
             "EndoGuard"
         ],
         "Model": [
             "ResNet18",
             "HOG + SVM",
+            "HOG + Decision Tree",
             "ResNet18",
-            "HOG + SVM"
+            "HOG + SVM",
+            "HOG + Decision Tree"
         ],
         "Accuracy": [
-            98.44,
-            colon_metrics["accuracy"] * 100,
-            97.33,
-            endoscopy_metrics["accuracy"] * 100
+            colon_resnet_accuracy,
+            colon_svm_metrics["accuracy"] * 100,
+            colon_tree_metrics["accuracy"] * 100,
+            endoscopy_resnet_accuracy,
+            endoscopy_svm_metrics["accuracy"] * 100,
+            endoscopy_tree_metrics["accuracy"] * 100
         ]
     }
 
@@ -355,15 +388,25 @@ try:
                 "field": "Model",
                 "type": "nominal",
                 "scale": {
-                    "domain": ["ResNet18", "HOG + SVM"]
+                    "domain": [
+                        "ResNet18",
+                        "HOG + SVM",
+                        "HOG + Decision Tree"
+                    ]
                 },
                 "legend": {
                     "title": "Model"
                 }
             },
             "tooltip": [
-                {"field": "Dataset", "type": "nominal"},
-                {"field": "Model", "type": "nominal"},
+                {
+                    "field": "Dataset",
+                    "type": "nominal"
+                },
+                {
+                    "field": "Model",
+                    "type": "nominal"
+                },
                 {
                     "field": "Accuracy",
                     "type": "quantitative",
@@ -379,77 +422,151 @@ try:
         use_container_width=True
     )
 
-
     # ========================================================
-    # HOG + SVM Confusion Matrices
-    # ========================================================
-
-    st.subheader("HOG + SVM Confusion Matrices")
-
-    colon_matrix_col, endoscopy_matrix_col = st.columns(2)
-
-    with colon_matrix_col:
-
-        st.markdown("**ColonCare**")
-
-        colon_cm = colon_metrics["confusion_matrix"]
-
-        st.table([
-            {
-                "Actual Class": "Benign",
-                "Predicted Benign": colon_cm[0][0],
-                "Predicted Adenocarcinoma": colon_cm[0][1]
-            },
-            {
-                "Actual Class": "Adenocarcinoma",
-                "Predicted Benign": colon_cm[1][0],
-                "Predicted Adenocarcinoma": colon_cm[1][1]
-            }
-        ])
-
-    with endoscopy_matrix_col:
-
-        st.markdown("**EndoGuard**")
-
-        endoscopy_cm = endoscopy_metrics["confusion_matrix"]
-
-        st.table([
-            {
-                "Actual Class": "Normal",
-                "Predicted Normal": endoscopy_cm[0][0],
-                "Predicted Polyp": endoscopy_cm[0][1]
-            },
-            {
-                "Actual Class": "Polyp",
-                "Predicted Normal": endoscopy_cm[1][0],
-                "Predicted Polyp": endoscopy_cm[1][1]
-            }
-        ])
-
-    # ========================================================
-    # Experimental Results Interpretation
+    # 5.3 Confusion Matrices
     # ========================================================
 
-    st.subheader("Experimental Results Interpretation")
+    st.subheader("5.3 Confusion Matrices")
 
-    st.write(
+    st.markdown(
         """
-        ResNet18 achieved higher test accuracy than HOG + SVM
-        on both datasets.
+        The following confusion matrices show the test predictions
+        made by each experimental approach.
+
+        Rows represent actual classes, while columns represent
+        predicted classes.
+        """
+    )
+
+    def display_confusion_matrix(
+        title,
+        matrix,
+        class_names
+    ):
+        """Display a confusion matrix as a table."""
+
+        st.markdown(f"**{title}**")
+
+        st.table([
+            {
+                "Actual Class": class_names[0],
+                f"Predicted {class_names[0]}": matrix[0][0],
+                f"Predicted {class_names[1]}": matrix[0][1]
+            },
+            {
+                "Actual Class": class_names[1],
+                f"Predicted {class_names[0]}": matrix[1][0],
+                f"Predicted {class_names[1]}": matrix[1][1]
+            }
+        ])
+
+    # ColonCare confusion matrices
+    st.markdown("### ColonCare")
+
+    colon_cm_col1, colon_cm_col2, colon_cm_col3 = st.columns(3)
+
+    with colon_cm_col1:
+
+        display_confusion_matrix(
+            "ResNet18",
+            [[696, 0], [22, 696]],
+            ["Benign", "Adenocarcinoma"]
+        )
+
+    with colon_cm_col2:
+
+        display_confusion_matrix(
+            "HOG + SVM",
+            colon_svm_metrics["confusion_matrix"],
+            ["Benign", "Adenocarcinoma"]
+        )
+
+    with colon_cm_col3:
+
+        display_confusion_matrix(
+            "HOG + Decision Tree",
+            colon_tree_metrics["confusion_matrix"],
+            ["Benign", "Adenocarcinoma"]
+        )
+
+    # EndoGuard confusion matrices
+    st.markdown("### EndoGuard")
+
+    endoscopy_cm_col1, endoscopy_cm_col2, endoscopy_cm_col3 = (
+        st.columns(3)
+    )
+
+    with endoscopy_cm_col1:
+
+        display_confusion_matrix(
+            "ResNet18",
+            [[145, 5], [7, 293]],
+            ["Normal", "Polyp"]
+        )
+
+    with endoscopy_cm_col2:
+
+        display_confusion_matrix(
+            "HOG + SVM",
+            endoscopy_svm_metrics["confusion_matrix"],
+            ["Normal", "Polyp"]
+        )
+
+    with endoscopy_cm_col3:
+
+        display_confusion_matrix(
+            "HOG + Decision Tree",
+            endoscopy_tree_metrics["confusion_matrix"],
+            ["Normal", "Polyp"]
+        )
+
+    # ========================================================
+    # 5.4 Experimental Results Interpretation
+    # ========================================================
+
+    st.subheader("5.4 Experimental Results Interpretation")
+
+    st.markdown(
+        """
+        **ColonCare AI**
+
+        - ResNet18 achieved the highest test accuracy at 98.44%.
+        - HOG + Decision Tree achieved 56.72%.
+        - HOG + SVM achieved 56.58%.
+        - The difference between the two traditional approaches
+          was very small.
+
+        **EndoGuard AI**
+
+        - ResNet18 achieved the highest test accuracy at 97.33%.
+        - HOG + SVM achieved 87.11%.
+        - HOG + Decision Tree achieved 80.89%.
+        - HOG + SVM outperformed the Decision Tree baseline
+          on this dataset.
+
+        **Overall Interpretation**
+
+        ResNet18 outperformed both traditional machine-learning
+        baselines on both datasets.
 
         HOG extracts handcrafted image gradient and shape
-        features, while ResNet18 learns image representations
+        features. SVM and Decision Tree use these extracted
+        features for classification.
+
+        In contrast, ResNet18 learns image representations
         through deep neural network layers.
 
-        These results show the advantage of the tested
-        deep-learning approach on these datasets.
+        These results demonstrate the advantage of the tested
+        deep-learning approach under the current experimental
+        settings and dataset splits.
         """
     )
 
     st.info(
-        "HOG + SVM is an experimental comparison baseline only. "
-        "It is not used to generate screening predictions or "
-        "AI Agent decisions."
+        "HOG + SVM and HOG + Decision Tree are experimental "
+        "comparison baselines only. They are not used to generate "
+        "screening predictions or AI Agent decisions. "
+        "ResNet18 remains the primary model used by the agent."
     )
 
 except (FileNotFoundError, KeyError, ValueError, TypeError) as error:
@@ -457,6 +574,8 @@ except (FileNotFoundError, KeyError, ValueError, TypeError) as error:
     st.error(
         f"Unable to load the model comparison reports: {error}"
     )
+
+
 
 # ============================================================
 # 6. Model Training & Evaluation
